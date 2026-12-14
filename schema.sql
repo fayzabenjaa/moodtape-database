@@ -24,3 +24,7 @@ CREATE TABLE morceaux (
     REFERENCES playlist(id)
     ON DELETE CASCADE
 );
+
+
+INSERT INTO playlist (nom , pseudo_createur, mood) VALUES
+('music is life', 'fayza', 'chill' );
