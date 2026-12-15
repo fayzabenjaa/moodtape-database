@@ -21,3 +21,6 @@ SELECT titre FROM morceaux WHERE artiste IN ('pink floyd', 'opeth');
 
 --without double
 SELECT DISTINCT pays FROM auteurs;
+
+--count()
+SELECT COUNT(*) AS Totalmorceaux FROM morceaux;
