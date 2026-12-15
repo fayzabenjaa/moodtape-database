@@ -8,4 +8,11 @@ INSERT INTO morceaux (titre , artiste, genre, duree_secondes, playlist_id) VALUE
 ('creep', 'stone temple pilots', 'rock', 334 , 1),
 ('aerials', 'system of a down', 'rock', 235, 2);
 
+-- Updating song 
+UPDATE morceaux SET annee_sortie = 2008 WHERE titre = 'burden';
 
+--Updating Multiple Columns
+UPDATE morceaux SET annee_sortie = 1979, nombre_ecoutes = 940749616 WHERE titre = 'comfortably numb';
+
+--Conditional Updates
+UPDATE morceaux set nombre_ecoutes = 99 WHERE nombre_ecoutes = 0;
