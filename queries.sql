@@ -11,6 +11,7 @@ SELECT titre, artiste FROM morceaux;
 
 --  songs sorted
 SELECT * FROM morceaux ORDER BY duree_secondes ASC;
+SELECT * FROM morceaux ORDER BY duree_secondes DESC;
 
 --songs duree btween 200 and 400
 SELECT titre FROM morceaux WHERE duree_secondes BETWEEN 200 AND 400;
