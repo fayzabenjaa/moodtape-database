@@ -7,3 +7,4 @@
 - CREATE DATABASE moodtape; : crée une base de données nommée moodtape
 - USE moodtape : sélectionne la base de données moodtape 
 - exit; : quitte le client MySQL et retourne au terminal.
+- SELECT * FROM playlist; :

@@ -25,9 +25,3 @@ CREATE TABLE morceaux (
     ON DELETE CASCADE
 );
 
-
-INSERT INTO playlist (nom , pseudo_createur, mood) VALUES
-('music is life', 'fayza', 'chill' );
-
-INSERT INTO morceaux (titre , artiste, genre, duree_secondes, playlist_id) VALUES
-('comfortably numb', 'pink floyd', 'rock', 382 , 1);
