@@ -16,3 +16,10 @@ UPDATE morceaux SET annee_sortie = 1979, nombre_ecoutes = 940749616 WHERE titre 
 
 --Conditional Updates
 UPDATE morceaux set nombre_ecoutes = 99 WHERE nombre_ecoutes = 0;
+
+--basic data deletion
+DELETE FROM morceaux WHERE titre = 'black';
+
+--conditional deletions
+DELETE FROM morceaux WHERE nombre_ecoutes = 0;
+
