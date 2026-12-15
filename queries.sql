@@ -24,3 +24,7 @@ SELECT DISTINCT pays FROM auteurs;
 
 --count()
 SELECT COUNT(*) AS Totalmorceaux FROM morceaux;
+
+--count() with a condition
+SELECT COUNT(*) AS Totalmorceaux FROM morceaux WHERE artiste = 'pink floyd';
+
