@@ -1,41 +1,120 @@
 
+----Niveau 1 — Lire
+
 -- all songs
-SELECT * FROM morceaux;
-
--- a specific song
-SELECT *
-FROM morceaux WHERE genre = 'rock';
-
--- titre and artiste
-SELECT titre, artiste FROM morceaux;
-
---  songs sorted
-SELECT * FROM morceaux ORDER BY duree_secondes ASC;
-SELECT * FROM morceaux ORDER BY duree_secondes DESC;
-
---songs duree btween 200 and 400
-SELECT titre FROM morceaux WHERE duree_secondes BETWEEN 200 AND 400;
-
---many values in one requete
-SELECT titre FROM morceaux WHERE artiste IN ('pink floyd', 'opeth');
-
---without double
-SELECT DISTINCT pays FROM auteurs;
-
---count() counts the total number of rows we could also add a condition using WHERE
-SELECT COUNT(*) AS Totalmorceaux FROM morceaux;
-SELECT COUNT(*) AS Totalmorceaux FROM morceaux WHERE artiste = 'pink floyd';
-
---AVG() calculates the average and we could also add a condition using WHERE
-SELECT AVG(nombre_ecoutes) FROM morceaux;
-SELECT AVG(nombre_ecoutes) FROM morceaux WHERE nombre_ecoutes>0;
-
---ROUND() rounds the result to the nearest integer and removes decimals by rounding
-SELECT ROUND(AVG(nombre_ecoutes)) AS nombre_ecoutes_moyennes FROM morceaux;
-
---SUM() calculates the sum of all values
-SELECT SUM(nombre_ecoutes) AS Totalmorceaux FROM morceaux;
-
---MIN() returns the smallest value and MAX() returns the largest
-SELECT MIN(duree_secondes) AS shortest_song, MAX(duree_secondes) AS longest_song
+SELECT * 
 FROM morceaux;
+
+--titre of all songs
+SELECT titre 
+FROM morceaux;
+
+--playlist with mood
+SELECT nom, mood 
+FROM playlist;
+
+--genre without double
+SELECT DISTINCT genre 
+FROM morceaux;
+
+----Niveau 2 — Filtrer
+
+-- songs with genr rap
+SELECT *
+FROM morceaux 
+WHERE genre = 'rap';
+
+--songs of an artiste
+SELECT * 
+FROM morceaux
+WHERE artiste = 'system of a down';
+
+--songs longer then 4 min
+SELECT *
+FROM morceaux
+WHERE duree_secondes > 240;
+
+--songs btween 2020 and 2024
+SELECT *
+FROM morceaux
+WHERE annee_sortie
+BETWEEN 2020 AND 2024;
+
+-- search song that contains 'rain'
+SELECT *
+FROM morceaux
+WHERE titre 
+LIKE '%rain%';
+
+--select songs with many genre
+SELECT *
+FROM morceaux
+WHERE genre IN('rap', 'indie pop', 'alternative rock');
+
+--playlist private with mood dance
+SELECT * 
+FROM playlist 
+WHERE visibilite = 'prive'
+AND mood = 'dance';
+
+
+----Niveau 3 — Trier et limiter
+
+--latest and oldest song
+
+
+--5 songs most listened
+SELECT *
+FROM morceaux
+ORDER BY nombre_ecoutes DESC
+LIMIT 5;
+
+--3 most short song
+SELECT *
+FROM morceaux
+ORDER BY duree_secondes ASC
+LIMIT 3;
+
+--sorted by genre and titre
+SELECT * 
+FROM morceaux
+ORDER BY genre ASC;
+
+SELECT *
+FROM morceaux
+ORDER BY genre ASC;
+
+--10 latest track added
+
+
+----Niveau 4 — Calculer
+
+--total songs
+SELECT COUNT(*) 
+AS Totalmorceaux 
+FROM morceaux;
+
+--average duree
+SELECT ROUND(AVG(duree_secondes))
+FROM morceaux;
+
+--the longest and the shortest song
+SELECT MIN(duree_secondes) AS shortest_song, 
+MAX(duree_secondes) AS longest_song
+FROM morceaux;
+
+--total of listening
+SELECT SUM(nombre_ecoutes)
+AS total_listeting
+FROM morceaux;
+
+--time total
+SELECT SUM(duree_secondes)
+AS total_time
+FROM morceaux;
+
+--all songs in playlist 1
+SELECT *
+FROM morceaux
+WHERE playlist_id = 1;
+----Niveau 5 — Regrouper
