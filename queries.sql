@@ -36,3 +36,6 @@ SELECT ROUND(AVG(nombre_ecoutes)) AS nombre_ecoutes_moyennes FROM morceaux;
 --SUM() calculates the sum of all values
 SELECT SUM(nombre_ecoutes) AS Totalmorceaux FROM morceaux;
 
+--MIN() returns the smallest value and MAX() returns the largest
+SELECT MIN(duree_secondes) AS shortest_song, MAX(duree_secondes) AS longest_song
+FROM morceaux;
