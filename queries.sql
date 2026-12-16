@@ -117,4 +117,33 @@ FROM morceaux;
 SELECT *
 FROM morceaux
 WHERE playlist_id = 1;
+
 ----Niveau 5 — Regrouper
+
+--number ofsongs with genre
+SELECT genre, COUNT(*) AS types
+FROM morceaux
+GROUP BY genre;
+
+--grou artist with most listened to less listened 
+SELECT artiste, SUM(nombre_ecoutes) AS listened
+FROM morceaux
+GROUP BY artiste
+ORDER BY listened DESC;
+
+--genre with 3 songs less
+SELECT genre, COUNT(*) AS songs
+FROM morceaux
+GROUP BY genre
+HAVING COUNT(*) >= 3;
+
+--nombre of songs in each playlist
+SELECT playlist_id, COUNT(*) as nombre_of_songs
+FROM morceaux
+GROUP BY playlist_id;
+
+--playlist at less have 5 songs
+SELECT playlist_id, COUNT(*) as nombre_of_songs
+FROM morceaux
+GROUP BY playlist_id
+HAVING COUNT(*) >= 5;
