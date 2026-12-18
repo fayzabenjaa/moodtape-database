@@ -60,8 +60,18 @@ AND mood = 'dance';
 
 ----Niveau 3 — Trier et limiter
 
---latest and oldest song
+--latest song
 
+SELECT *
+FROM morceaux
+ORDER BY id DESC
+LIMIT 1;
+
+--oldest song
+SELECT *
+FROM morceaux
+ORDER BY id ASC
+LIMIT 1;
 
 --5 songs most listened
 SELECT *
@@ -85,6 +95,10 @@ FROM morceaux
 ORDER BY genre ASC;
 
 --10 latest track added
+SELECT *
+FROM morceaux
+ORDER BY id DESC
+LIMIT 10;
 
 
 ----Niveau 4 — Calculer
