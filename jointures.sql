@@ -22,3 +22,5 @@ FROM playlist AS p
 LEFT JOIN morceaux AS m ON p.id = m.playlist_id
 GROUP BY p.mood;
 
+--nombre
+
